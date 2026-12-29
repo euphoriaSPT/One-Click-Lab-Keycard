@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Game Condition="'$(Game)' == ''">D:\EscapeFromTarkovRelease</Game>
+    <Core>$(Game)\BepInEx\core</Core>
+    <Interop>$(Game)\BepInEx\interop</Interop>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>1.0.0</Version>
+    <AssemblyName>OneClickLabKeycard</AssemblyName>
+    <Product>One-Click Lab Keycard</Product>
+    <AssemblyTitle>One-Click Lab Keycard</AssemblyTitle>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <NuGetAudit>false</NuGetAudit>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/LabsKeycard</PathMap>
+    <OutputPath>dist\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <Reference Include="$(Game)\dotnet\System.*.dll;$(Game)\dotnet\mscorlib.dll;$(Game)\dotnet\netstandard.dll"
+               Exclude="$(Game)\dotnet\*.Native.dll" Private="false" />
+    <Reference Include="$(Core)\BepInEx*.dll;$(Core)\0Harmony.dll;$(Core)\Il2CppInterop.Runtime.dll;$(Core)\Il2CppInterop.Common.dll;$(Core)\SemanticVersioning.dll" Private="false" />
+    <Reference Include="$(Interop)\*.dll" Exclude="$(Interop)\Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+</Project>
