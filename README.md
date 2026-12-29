@@ -1,6 +1,6 @@
 # One-Click Lab Keycard 1.0.0
 
-SPT 5.0.1 · EFT 48982 · English / Русский
+SPT 5.0.1 · EFT 48982 · English
 
 ## Installation
 
